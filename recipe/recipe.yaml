@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: google-cloud-ndb
+  version: "2.7.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/g/google-cloud-ndb/google_cloud_ndb-${{ version }}.tar.gz
+  sha256: e2c34e8ed9613d6addfca2db5ce323adb4ab556abd3642986811df632b5180a7
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - grpcio
+    - requests
+    - python >=${{ python_min }}
+    - google-api-core >=2.28.0,<3.0.0
+    - google-cloud-datastore >=2.21.0,<3.0.0
+    - protobuf >=6.33.5,<8.0.0
+    - pymemcache >=2.1.0,<5.0.0
+    - pytz >=2022.1
+    - redis-py >=3.0.0,<8.0.0
+
+tests:
+  - python:
+      imports:
+        - google
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  description: |
+    This is an updated version of the ndb client library for use with Google Cloud Datastore.
+    Client Library Documentation - https://googleapis.dev/python/python-ndb/latest
+    Product Documentation - https://cloud.google.com/datastore/docs
+    The original Python 2 version of ndb was designed specifically for the Google App Engine python27 runtime and can be found at https://github.com/GoogleCloudPlatform/datastore-ndb-python.
+    This version of ndb is designed for the Google App Engine Python 3 runtime, and will run on other Python platforms as well.
+  summary: NDB library for Google Cloud Datastore
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://pypi.org/project/google-cloud-ndb
+  repository: https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-ndb
+  documentation: https://googleapis.dev/python/python-ndb/latest/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
